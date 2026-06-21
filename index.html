@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Բլրցյան Խաչիկ - Երեսպատում</title>
+    <!-- Միացնում ենք Font Awesome պատկերակների համար -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Ընդհանուր Սթայլեր (CSS) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary-color: #d4af37; /* Ոսկեգույն */
+            --bg-dark: #1a1a1a;       /* Մուգ ֆոն */
+            --bg-light: #2d2d2d;      /* Թեթև մուգ */
+            --text-light: #ffffff;
+            --text-gray: #ccc;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding-top: 80px; /* Header-ի համար */
+        }
+
+        /* Նավիգացիա (Header) */
+        header {
+            background-color: rgba(26, 26, 26, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Լեզուների Փոխարկիչ */
+        .lang-switch {
+            display: flex;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            background: none;
+            border: 1px solid var(--primary-color);
+            color: var(--text-light);
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .lang-btn:hover, .lang-btn.active {
+            background-color: var(--primary-color);
+            color: #000;
+            font-weight: bold;
+        }
+
+        /* Գլխավոր Էկրան (Hero Section) */
+        .hero {
+            height: calc(100vh - 80px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 600px;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .btn-cta {
+            background-color: var(--primary-color);
+            color: #000;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 25px;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+        }
+
+        /* Ծառայությունների Բաժին */
+        .services {
+            padding: 100px 8%;
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 36px;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .service-card {
+            background-color: var(--bg-dark);
+            padding: 40px 25px;
+            border-radius: 10px;
+            transition: 0.3s;
+            border: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+        }
+
+        .service-icon {
+            font-size: 40px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--text-gray);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* --- ՍԼԱՅԴԵՐԻ ԲԱԺԻՆ (ՄԵՐ ԱՇԽԱՏԱՆՔՆԵՐԸ) --- */
+        .gallery-section {
+            padding: 100px 8%;
+            background-color: var(--bg-dark);
+            text-align: center;
+        }
+
+        .slider-wrapper {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #333;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            transition: 0.3s;
+        }
+
+        .slider-wrapper:hover {
+            border-color: var(--primary-color);
+        }
+
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            width: 100%;
+        }
+
+        .slide-img {
+            width: 100%;
+            min-width: 100%;
+            height: 450px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Սլաքների կոճակները */
+        .slide-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(26, 26, 26, 0.8);
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            font-size: 20px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide-btn:hover {
+            background-color: var(--primary-color);
+            color: #000;
+            box-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .prev { left: 15px; }
+        .next { right: 15px; }
+
+        /* Կետիկներով Նավիգացիա */
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background-color: #444;
+            border: 1px solid #555;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .dot.active, .dot:hover {
+            background-color: var(--primary-color);
+            transform: scale(1.2);
+            border-color: var(--primary-color);
+        }
+
+        /* Ֆուտեր */
+        footer {
+            background-color: #111;
+            padding: 50px 8%;
+            text-align: center;
+            border-top: 2px solid var(--primary-color);
+        }
+
+        .footer-content h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .footer-content p {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .contact-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .phone-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 26px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .phone-link:hover {
+            transform: scale(1.03);
+            color: #fff;
+        }
+
+        .messenger-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 5px;
+        }
+
+        .messenger-icon {
+            font-size: 30px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .whatsapp-icon { color: #25D366; }
+        .viber-icon { color: #7355a2; }
+        .telegram-icon { color: #0088cc; }
+
+        .messenger-icon:hover {
+            transform: translateY(-5px);
+            filter: brightness(1.2);
+        }
+
+        .copyright {
+            margin-top: 40px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* Անիմացիաներ */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Ադապտիվություն */
+        @media (max-width: 768px) {
+            body { padding-top: 120px; }
+            .navbar { flex-direction: column; gap: 15px; padding: 15px 5%; }
+            .nav-links { gap: 15px; }
+            .hero { height: calc(100vh - 120px); }
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 16px; }
+            .slide-img { height: 300px; }
+            .phone-link { font-size: 22px; }
+            .messenger-icon { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Նավիգացիոն Գոտի -->
+    <header>
+        <nav class="navbar">
+            <div class="logo" id="nav-logo">Բլրցյան Խաչիկ</div>
+            <ul class="nav-links">
+                <li><a href="#" id="menu-home">Գլխավոր</a></li>
+                <li><a href="#services" id="menu-services">Ծառայություններ</a></li>
+                <li><a href="#gallery" id="menu-gallery">Աշխատանքներ</a></li>
+                <li><a href="#contact" id="menu-contact">Կապ</a></li>
+            </ul>
+            <div class="lang-switch">
+                <button class="lang-btn active" onclick="setLanguage('hy', this)">AM</button>
+                <button class="lang-btn" onclick="setLanguage('en', this)">EN</button>
+                <button class="lang-btn" onclick="setLanguage('ru', this)">RU</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Գլխավոր Էկրան -->
+    <section class="hero">
+        <h1 id="hero-title">Որակյալ <span>Երեսպատում</span></h1>
+        <p id="hero-desc">Պրոֆեսիոնալ երեսպատման աշխատանքներ Բլրցյան Խաչիկի կողմից։ Տրված աշխատանքի բարձր որակն ու ամրությունը երաշխավորված է։</p>
+        <a href="#contact" class="btn-cta" id="hero-btn">Կապնվել մեզ հետ</a>
+    </section>
+
+    <!-- Ծառայություններ -->
+    <section class="services" id="services">
+        <h2 class="section-title" id="services-title">Մեր Ծառայությունները</h2>
+        <div class="services-container">
+            <div class="service-card">
+                <div class="service-icon">🧱</div>
+                <h3 id="srv1-title">Տրավերտին և Տուֆ</h3>
+                <p id="srv1-desc">Արտաքին և ներքին պատերի երեսպատում բնական քարերով (տուֆ, տրավերտին, բազալտ):</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📐</div>
+                <h3 id="srv2-title">Ճշգրիտ Մոնտաժ</h3>
+                <p id="srv2-desc">Ցանկացած բարդության նախշերի և սալիկների կատարյալ հարթեցում ու տեղադրում:</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏡</div>
+                <h3 id="srv3-title">Ֆասադների Ձևավորում</h3>
+                <p id="srv3-desc">Առանձնատների և շենքերի արտաքին տեսքի ժամանակակից ու գրավիչ դիզայն:</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🧱</div>
+                <h3 id="srv4-title">Գերեզմանների Նորոգում</h3>
+                <p id="srv4-desc">Գերեզմանների հիմքերի կառուցում, բազալտե և գրանիտե սալերի բարձրորակ տեղադրում ու վերանորոգում։</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Պատկերասրահ (Սլայդեր) -->
+    <section class="gallery-section" id="gallery">
+        <h2 class="section-title" id="gallery-title">Մեր Աշխատանքները</h2>
+        
+        <div class="slider-wrapper">
+            <!-- Թերթելու կոճակներ -->
+            <button class="slide-btn prev" onclick="moveSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+            <button class="slide-btn next" onclick="moveSlide(1)"><i class="fas fa-chevron-right"></i></button>
+            
+            <!-- Սլայդերի նկարները (Այստեղ կարող եք տեղադրել ձեր նկարների հղումները) -->
+            <div class="slider" id="slider">
+                <img src="photo/IMG-20260616-WA0000 (3).jpg" alt="Աշխատանք 1" class="slide-img">
+                <img src="photo/IMG-20260616-WA0001.jpg" alt="Աշխատանք 2" class="slide-img">
+                <img src="photo/IMG-20260616-WA0002.jpg" alt="Աշխատանք 3" class="slide-img">
+                <img src="photo/IMG-20260616-WA0003 (1).jpg" alt="Աշխատանք 4" class="slide-img">
+                <img src="photo/IMG-20260616-WA0004 (1).jpg" alt="Աշխատանք 5" class="slide-img">
+                <img src="photo/IMG-20260616-WA0005 (2).jpg" alt="Աշխատանք 6" class="slide-img">
+                <img src="photo/IMG-20260616-WA0007 (2).jpg" alt="Աշխատանք 7" class="slide-img">
+            </div>
+        </div>
+
+        <!-- Կետիկների բլոկ -->
+        <div class="slider-dots" id="slider-dots">
+            <span class="dot active" onclick="currentSlide(0)"></span>
+            <span class="dot" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+            <span class="dot" onclick="currentSlide(3)"></span>
+            <span class="dot" onclick="currentSlide(4)"></span>
+            <span class="dot" onclick="currentSlide(5)"></span>
+            <span class="dot" onclick="currentSlide(6)"></span>
+        </div>
+    </section>
+
+    <!-- Ֆուտեր -->
+    <footer id="contact">
+        <div class="footer-content">
+            <h2 id="footer-logo">Բլրցյան Խաչիկ</h2>
+            <p id="footer-text">Հարցերի համար դիմել այս հեռախոսահամարով՝</p>
+            
+            <div class="contact-container">
+                <a href="tel:+37493348891" class="phone-link">+374-93-34-88-91</a>
+                
+                <div class="messenger-links">
+                    <a href="https://wa.me/37493348891" target="_blank" class="messenger-icon whatsapp-icon" title="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="viber://chat?number=%2B37493348891" target="_blank" class="messenger-icon viber-icon" title="Viber">
+                        <i class="fab fa-viber"></i>
+                    </a>
+                    <a href="https://t.me/+37493348891" target="_blank" class="messenger-icon telegram-icon" title="Telegram">
+                        <i class="fab fa-telegram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Blrcyan Khachik. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Սկրիպտներ (Լեզուներ և Սլայդեր) -->
+    <script>
+        const translations = {
+            hy: {
+                logo: "Բլրցյան Խաչիկ",
+                home: "Գլխավոր",
+                services: "Ծառայություններ",
+                gallery: "Աշխատանքներ",
+                contact: "Կապ",
+                heroTitle: "Որակյալ <span>Երեսպատում</span>",
+                heroDesc: "Պրոֆեսիոնալ երեսպատման աշխատանքներ Բլրցյան Խաչիկի կողմից։ Տրված աշխատանքի բարձր որակն ու ամրությունը երաշխավորված է։",
+                heroBtn: "Կապնվել մեզ հետ",
+                servicesTitle: "Մեր Ծառայությունները",
+                srv1Title: "Տրավերտին և Տուֆ",
+                srv1Desc: "Արտաքին և ներքին պատերի երեսպատում բնական քարերով (տուֆ, տրավերտին, բազալտ):",
+                srv2Title: "Ճշգրիտ Մոնտաժ",
+                srv2Desc: "Ցանկացած բարդության նախշերի և սալիկների կատարյալ հարթեցում ու տեղադրում:",
+                srv3Title: "Ֆասադների Ձևավորում",
+                srv3Desc: "Առանձնատների և շենքերի արտաքին տեսքի ժամանակակից ու գրավիչ դիզայն:",
+                srv4Title: "Գերեզմանների Նորոգում",
+                srv4Desc: "Գերեզմանների հիմքերի կառուցում, բազալտե և գրանիտե սալերի բարձրորակ տեղադրում ու վերանորոգում։",
+                galleryTitle: "Մեր Աշխատանքները",
+                footerText: "Հարցերի համար դիմել այս հեռախոսահամարով՝"
+            },
+            en: {
+                logo: "Blrcyan Khachik",
+                home: "Home",
+                services: "Services",
+                gallery: "Gallery",
+                contact: "Contact",
+                heroTitle: "Quality <span>Cladding</span>",
+                heroDesc: "Professional cladding and tiling services by Khachik Blrcyan. High quality and durability of the work are guaranteed.",
+                heroBtn: "Contact Us",
+                servicesTitle: "Our Services",
+                srv1Title: "Travertine & Tuff",
+                srv1Desc: "Exterior and interior wall cladding with natural stones (tuff, travertine, basalt).",
+                srv2Title: "Precise Installation",
+                srv2Desc: "Perfect leveling and installation of tiles and patterns of any complexity.",
+                srv3Title: "Facade Design",
+                srv3Desc: "Modern and attractive exterior design for private houses and buildings.",
+                srv4Title: "Tombstone Renovation",
+                srv4Desc: "Construction of foundations, high-quality installation and renovation of basalt and granite slabs for graves.",
+                galleryTitle: "Our Works",
+                footerText: "For questions, please call this phone number:"
+            },
+            ru: {
+                logo: "Блрцян Хачик",
+                home: "Главная",
+                services: "Услуги",
+                gallery: "Работы",
+                contact: "Контакты",
+                heroTitle: "Качественная <span>Облицовка</span>",
+                heroDesc: "Профессиональные облицовочные работы от Хачика Блрцяна. Высокое качество и долговечность гарантированы.",
+                heroBtn: "Связаться с нами",
+                servicesTitle: "Наши Услуги",
+                srv1Title: "Травертин и Туф",
+                srv1Desc: "Облицовка наружных и внутренних стен натуральным камнем (туф, травертин, базальт).",
+                srv2Title: "Точный Монтаж",
+                srv2Desc: "Идеальное выравнивание и укладка плитки и узоров любой сложности.",
+                srv3Title: "Дизайн Фасадов",
+                srv3Desc: "Современный и привлекательный внешний дизайн частных домов и зданий.",
+                srv4Title: "Ремонт Могил",
+                srv4Desc: "Строительство фундаментов, высококачественная установка и реставрация базальтовых и гранитных плит.",
+                galleryTitle: "Наши Работы",
+                footerText: "По вопросам обращаться по этому номеру телефона:"
+            }
+        };
+
+        function setLanguage(lang, button) {
+            document.documentElement.lang = lang;
+
+            document.getElementById('nav-logo').innerText = translations[lang].logo;
+            document.getElementById('footer-logo').innerText = translations[lang].logo;
+            document.getElementById('menu-home').innerText = translations[lang].home;
+            document.getElementById('menu-services').innerText = translations[lang].services;
+            document.getElementById('menu-gallery').innerText = translations[lang].gallery;
+            document.getElementById('menu-contact').innerText = translations[lang].contact;
+            document.getElementById('hero-title').innerHTML = translations[lang].heroTitle;
+            document.getElementById('hero-desc').innerText = translations[lang].heroDesc;
+            document.getElementById('hero-btn').innerText = translations[lang].heroBtn;
+            document.getElementById('services-title').innerText = translations[lang].servicesTitle;
+            document.getElementById('srv1-title').innerText = translations[lang].srv1Title;
+            document.getElementById('srv1-desc').innerText = translations[lang].srv1Desc;
+            document.getElementById('srv2-title').innerText = translations[lang].srv2Title;
+            document.getElementById('srv2-desc').innerText = translations[lang].srv2Desc;
+            document.getElementById('srv3-title').innerText = translations[lang].srv3Title;
+            document.getElementById('srv3-desc').innerText = translations[lang].srv3Desc;
+            document.getElementById('srv4-title').innerText = translations[lang].srv4Title;
+            document.getElementById('srv4-desc').innerText = translations[lang].srv4Desc;
+            document.getElementById('gallery-title').innerText = translations[lang].galleryTitle;
+            document.getElementById('footer-text').innerText = translations[lang].footerText;
+
+            const buttons = document.querySelectorAll('.lang-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+        }
+
+        /* --- ՍԼԱՅԴԵՐԻ ԼՈԳԻԿԱՆ (JavaScript) --- */
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide-img');
+        const dots = document.querySelectorAll('.dot');
+        const sliderContainer = document.getElementById('slider');
+
+        function updateSlider() {
+            sliderContainer.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[currentSlideIndex].classList.add('active');
+        }
+
+        function moveSlide(direction) {
+            currentSlideIndex += direction;
+            if (currentSlideIndex >= slides.length) {
+                currentSlideIndex = 0; // Եթե վերջինն է, անցնում է առաջինին
+            } else if (currentSlideIndex < 0) {
+                currentSlideIndex = slides.length - 1; // Եթե առաջինից հետ ենք գնում, անցնում է վերջինին
+            }
+            updateSlider();
+        }
+
+        function currentSlide(index) {
+            currentSlideIndex = index;
+            updateSlider();
+        }
+    </script>
+</body>
+</html>
